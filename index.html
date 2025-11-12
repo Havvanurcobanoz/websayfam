@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<!-- Bu satır, belgenin HTML5 türünde olduğunu söyler. -->
+
+<html lang="tr">
+<!-- Sayfa dili Türkçe olarak ayarlanıyor -->
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Sayfada Türkçe karakterlerin düzgün görünmesini sağlar -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Sayfanın mobil cihazlarda da düzgün görünmesini sağlar -->
+
+    <title>Havvanur - Kişisel Site</title>
+    <!-- Tarayıcı sekmesinde görünen başlık -->
+
+    <style>
+        /* CSS kısmı: sayfanın renkleri, yazı tipi, arka plan ve animasyonları burada belirleniyor */
+
+        body {
+            font-family: Arial, sans-serif; /* Yazı tipi */
+            margin: 0; /* Sayfanın kenar boşluğu kaldırıldı */
+            color: #333; /* Yazı rengi */
+            text-align: center; /* Yazılar ortalanacak */
+            scroll-behavior: smooth; /* Menü linkleriyle sayfa yumuşak kayar */
+            animation: fadeIn 1.2s ease; /* Sayfa açıldığında görünme animasyonu */
+            background: linear-gradient(-45deg, #f5f5ff, #eaeaff, #fdfaff, #e7f0ff); 
+            /* Arka plan renk geçişi */
+            background-size: 400% 400%; /* Arka plan animasyonunun hareket etmesini sağlar */
+            animation: gradientMove 12s ease infinite; /* Arka plan animasyonu */
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; } 
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        /* Arka planın sürekli renk değiştirmesini sağlar */
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        /* Sayfanın açılırken yavaşça görünmesini sağlar */
+
+        nav {
+            background-color: rgba(108, 99, 255, 0.9); /* Menü rengi */
+            padding: 15px 0; /* Üst-alt boşluk */
+            position: sticky; /* Sayfa kaydırıldığında üstte sabit kalır */
+            top: 0; /* Üstten konumu */
+            z-index: 10; /* Üstte görünmesini sağlar */
+        }
+
+        nav a {
+            color: white; /* Menü yazısı rengi */
+            text-decoration: none; /* Alt çizgi yok */
+            margin: 0 15px; /* Menü linkleri arası boşluk */
+            font-weight: bold; /* Yazı kalın */
+            transition: all 0.3s ease; /* Renk ve boyut değişim animasyonu */
+            padding: 8px 14px; /* Link iç boşluğu */
+            border-radius: 8px; /* Köşeleri yuvarlak */
+        }
+
+        nav a:hover {
+            background-color: white; /* Üzerine gelince arka plan beyaz */
+            color: #6C63FF; /* Yazı mor olur */
+            transform: scale(1.1); /* Hafif büyür */
+        }
+
+        header {
+            padding: 60px 20px; /* Üst-alt boşluk ve yan boşluk */
+            background-color: rgba(255, 255, 255, 0.6); /* Başlık arka planı yarı şeffaf */
+            border-bottom: 2px solid #dcdcff; /* Alt çizgi */
+            transition: background 0.5s ease; /* Arka plan değişimi yumuşak */
+        }
+
+        header img {
+            width: 150px; /* Profil fotoğrafı boyutu */
+            border-radius: 50%; /* Fotoğraf yuvarlak */
+            margin-top: 15px; /* Üst boşluk */
+            box-shadow: 0 0 10px #ccc; /* Hafif gölge */
+            transition: transform 0.4s ease; /* Büyüme animasyonu */
+        }
+
+        header img:hover {
+            transform: scale(1.1); /* Üzerine gelince büyür */
+        }
+
+        section {
+            max-width: 700px; /* Genişlik sınırı */
+            margin: 40px auto; /* Ortalanmış ve üst-alt boşluk */
+            padding: 20px; /* İç boşluk */
+            background: rgba(255, 255, 255, 0.8); /* Yarı şeffaf arka plan */
+            border-radius: 12px; /* Köşe yuvarlama */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Hafif gölge */
+            opacity: 0; /* Başlangıçta görünmez */
+            transform: translateY(30px); /* Başlangıçta biraz aşağıda */
+            animation: fadeUp 1s forwards; /* Yukarıya hareket ederek görünme animasyonu */
+            transition: background 0.6s, color 0.6s; /* Renk geçişleri yumuşak */
+        }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Bölümlerin açılırken yukarıdan gelme animasyonu */
+
+        h2 { color: #6C63FF; } /* Bölüm başlıkları mor renk */
+        ul { list-style: none; padding: 0; font-size: 18px; } 
+        /* Listeyi noktasız yap, font boyutu 18px */
+
+        .hobi-list {
+            display: flex; /* Flex ile kutuları yan yana dizer */
+            justify-content: center; /* Ortalar */
+            flex-wrap: wrap; /* Küçük ekranda alt satıra geçer */
+            gap: 20px; /* Aralarındaki boşluk */
+            padding: 0;
+        }
+
+        .hobi-list li {
+            display: flex; /* İçerik flex */
+            flex-direction: column; /* Sütun yönünde */
+            align-items: center; /* Ortalanmış */
+            max-width: 120px; 
+            text-align: center; /* Metin ortalanmış */
+        }
+
+        .hobi-list img {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px; /* Köşeler yuvarlak */
+            margin-top: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease; 
+        }
+
+        .hobi-list img:hover {
+            transform: scale(1.1); /* Üzerine gelince büyür */
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2); /* Hafif gölge */
+        }
+
+        .btn {
+            display: inline-block; /* Buton gibi görünür */
+            margin-top: 15px;
+            padding: 12px 25px;
+            background-color: #6C63FF; /* Mor buton rengi */
+            color: white;
+            text-decoration: none; /* Alt çizgi yok */
+            font-weight: bold;
+            border-radius: 8px; /* Köşe yuvarlama */
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #514ad4; /* Üzerine gelince koyu mor */
+            transform: scale(1.05); /* Hafif büyüme */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2); /* Hafif gölge */
+        }
+
+        footer {
+            background-color: rgba(108, 99, 255, 0.9); /* Mor alt bilgi arka plan */
+            color: white;
+            padding: 15px 0;
+            margin-top: 40px;
+        }
+
+        a { color: #6C63FF; text-decoration: none; } 
+        /* Linkler mor renk ve alt çizgi yok */
+        * { transition: background 0.6s, color 0.6s; } 
+        /* Tüm elementlerin renk geçişi yumuşak */
+    </style>
+</head>
+
+<body>
+    <!-- Menü -->
+    <nav>
+        <a href="#hakkimda">Hakkımda</a> <!-- Menüden Hakkımda bölümüne git -->
+        <a href="#hobiler">Hobilerim</a> <!-- Menüden Hobilerim bölümüne git -->
+        <a href="#iletisim">İletişim</a> <!-- Menüden İletişim bölümüne git -->
+    </nav>
+
+    <!-- Başlık -->
+    <header>
+        <h1>Hoşgeldin! Ben Havvanur </h1> <!-- Ana başlık -->
+        <p>HTML öğreniyorum — bu sade, renk geçişli kişisel web sitem!</p> <!-- Alt başlık / açıklama -->
+    </header>
+
+    <!-- Hakkımda Bölümü -->
+    <section id="hakkimda">
+        <h2>Hakkımda</h2>
+        <p>Ben Havvanur, teknolojiye ve yazılıma meraklı bir öğrenciyim. 
+           Boş zamanlarımda müzik dinler, film izler, kitap okur ve HTML/CSS ile ilgili yeni şeyler öğrenirim.</p>
+        <!-- Kendi hakkında kısa bilgi -->
+    </section>
+
+    <!-- Hobilerim Bölümü -->
+    <section id="hobiler">
+        <h2>Hobilerim</h2>
+        <ul class="hobi-list">
+            <li>
+                🎬 Film izlemek
+                <img src="https://cdn-icons-png.flaticon.com/512/4221/4221419.png" alt="Film izleme">
+                <!-- Film izlemeyi temsil eden ikon -->
+            </li>
+            <li>
+                🎵 Müzik dinlemek
+                <img src="https://cdn-icons-png.flaticon.com/512/9037/9037459.png" alt="Müzik dinleme">
+                <!-- Müzik dinlemeyi temsil eden ikon -->
+            </li>
+            <li>
+                💻 Web tasarımı öğrenmek
+                <img src="https://d2gg9evh47fn9z.cloudfront.net/1600px_COLOURBOX44121463.jpg" alt="Web tasarımı">
+                <!-- Web tasarımı öğrenmeyi temsil eden ikon -->
+            </li>
+            <li>
+                📚 Kitap okumak
+                <img src="https://cdn-icons-png.flaticon.com/512/3574/3574808.png" alt="Kitap okuma">
+                <!-- Kitap okumayı temsil eden ikon -->
+            </li>
+        </ul>
+    </section>
+
+    <!-- İletişim Bölümü -->
+    <section id="iletisim">
+        <h2>İletişim</h2>
+        <p>Bana e-posta göndermek istersen:</p>
+        <p><a href="mailto:cobanozhavvanur9@gmail.com">cobanozhavvanur9@gmail.com</a></p>
+        <!-- E-posta linki -->
+        <a href="mailto:cobanozhavvanur9@gmail.com" class="btn">📧 E-Posta Gönder</a>
+        <!-- E-posta göndermek için buton -->
+    </section>
+
+    <!-- Alt bilgi -->
+    <footer>
+        <p>© 2025 | Tüm hakları saklıdır.</p>
+        <!-- Sayfanın alt kısmında görünen bilgi -->
+    </footer>
+
+</body>
+</html>
